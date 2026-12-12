@@ -1,0 +1,35 @@
+groups:
+  - name: shipgate-service-alerts
+    interval: 5s
+    rules:
+      - alert: ServiceDown
+        expr: shipgate_app_up{job="shipgate-app"} == 0 or up{job="shipgate-app"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "ShipGate Task API health check is failing"
+          description: "The /api/health readiness probe returned HTTP 503 or the target could not be scraped."
+
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(shipgate_http_requests_total{status=~"5.."}[1m]))
+            /
+            clamp_min(sum(rate(shipgate_http_requests_total[1m])), 1)
+          ) > 0.05
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "HTTP 5xx error rate exceeded 5%"
+          description: "More than 5% of tracked API requests failed with 5xx responses over the last minute."
+
+      - alert: HighLatencyP95
+        expr: shipgate_http_request_duration_p95_ms > 400
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "P95 request latency above 400 ms"
+          description: "Rolling 95th-percentile HTTP duration exceeded 400 ms on shipgate-task-api."

@@ -1,0 +1,6 @@
+{
+  "name": "ShipGate — DevOps Pipeline",
+  "description": "Automated CI/CD pipeline mini-project with a live Node.js/Express microservice, real unit test runner, Docker and GitHub Actions configs, Prometheus monitoring, and report guide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
